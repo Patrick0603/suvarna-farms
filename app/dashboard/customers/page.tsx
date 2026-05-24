@@ -6,7 +6,7 @@ import { Search, MessageCircle, Phone, Crown } from 'lucide-react';
 import { PageHeader } from '@/components/dashboard/PageHeader';
 import { ChannelBadge } from '@/components/dashboard/StatusBadge';
 import { customers } from '@/data/dashboard';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildWhatsAppUrl, customerCheckIn } from '@/lib/whatsapp';
 
 export default function CustomersPage() {
   const [q, setQ] = useState('');
@@ -79,7 +79,7 @@ export default function CustomersPage() {
 
               <div className="mt-5 flex gap-2">
                 <a
-                  href={buildWhatsAppUrl(`Namaste ${c.name.split(' ')[0]} 🙏, this is Murugan from Suvarna Farms. Wanted to check in on you.`)}
+                  href={buildWhatsAppUrl(customerCheckIn(c.name.split(' ')[0]))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-4 py-2.5 rounded-full text-[12px] tracking-wide transition-colors"

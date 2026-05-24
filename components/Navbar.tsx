@@ -12,7 +12,7 @@ const nav = [
   { label: 'Products',   href: '/#products' },
   { label: 'Purity',     href: '/#purity' },
   { label: 'Journal',    href: '/#testimonials' },
-  { label: 'Dashboard',  href: '/dashboard' },
+  { label: 'Dashboard',  href: '/login' },
 ];
 
 export function Navbar() {

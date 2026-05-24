@@ -7,9 +7,12 @@ import { PageHeader } from '@/components/dashboard/PageHeader';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { StatusBadge, ChannelBadge } from '@/components/dashboard/StatusBadge';
 import { orders, inventory, salesByDay } from '@/data/dashboard';
-import { buildWhatsAppUrl, orderMessage } from '@/lib/whatsapp';
+import { buildWhatsAppUrl, orderFollowUp } from '@/lib/whatsapp';
+import { useSession } from '@/hooks/useSession';
 
 export default function DashboardOverview() {
+  const { session } = useSession();
+  const firstName = session?.name.split(' ')[0] ?? 'there';
   const newOrders = orders.filter(o => o.status === 'new').length;
   const totalRevenue = orders.filter(o => o.status !== 'cancelled').reduce((sum, o) => sum + o.amount, 0);
   const lowStock = inventory.filter(i => i.units <= i.reorderAt).length;
@@ -19,8 +22,8 @@ export default function DashboardOverview() {
   return (
     <div className="p-6 lg:p-12 max-w-7xl">
       <PageHeader
-        title="Namaste, Murugan."
-        subtitle="Here\u2019s a quiet view of how today is moving — orders, stock, and the people you\u2019re feeding."
+        title={session ? `Welcome back, ${firstName}.` : 'Overview'}
+        subtitle="Here is a quiet view of how today is moving — orders, stock, and the people you are feeding."
       />
 
       {/* Stat row */}
@@ -164,7 +167,7 @@ export default function DashboardOverview() {
               </div>
               {o.channel === 'whatsapp' && (
                 <a
-                  href={buildWhatsAppUrl(`Hi ${o.customer.split(' ')[0]}, this is Murugan from Suvarna Farms regarding your order ${o.id}.`)}
+                  href={buildWhatsAppUrl(orderFollowUp(o.customer.split(' ')[0], o.id))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hidden lg:flex items-center justify-center w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors"

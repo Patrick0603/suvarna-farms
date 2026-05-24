@@ -31,7 +31,7 @@ export function Footer() {
             <ul className="space-y-3 text-[14px] text-cream-200/80">
               <li><Link className="link-underline" href="/#story">Our Story</Link></li>
               <li><Link className="link-underline" href="/#purity">Purity Promise</Link></li>
-              <li><Link className="link-underline" href="/dashboard">Farmer Dashboard</Link></li>
+              <li><Link className="link-underline" href="/login">Dashboard Login</Link></li>
             </ul>
           </div>
 

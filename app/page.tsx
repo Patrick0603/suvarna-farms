@@ -7,7 +7,6 @@ import { Purity } from '@/components/Purity';
 import { Testimonials } from '@/components/Testimonials';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
-import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 
 export default function HomePage() {
   return (
@@ -21,7 +20,6 @@ export default function HomePage() {
       <Testimonials />
       <Contact />
       <Footer />
-      <WhatsAppFloat />
     </main>
   );
 }

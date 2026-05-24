@@ -6,7 +6,7 @@ import { Search, MessageCircle, Phone, Filter } from 'lucide-react';
 import { PageHeader } from '@/components/dashboard/PageHeader';
 import { StatusBadge, ChannelBadge } from '@/components/dashboard/StatusBadge';
 import { orders, OrderStatus } from '@/data/dashboard';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildWhatsAppUrl, orderFollowUp } from '@/lib/whatsapp';
 import { cn } from '@/lib/cn';
 
 const filters: { key: 'all' | OrderStatus; label: string }[] = [
@@ -113,7 +113,7 @@ export default function OrdersPage() {
               </div>
               <div className="md:col-span-1 flex md:justify-end gap-2">
                 <a
-                  href={buildWhatsAppUrl(`Hi ${o.customer.split(' ')[0]}, this is Murugan from Suvarna Farms regarding order ${o.id}.`)}
+                  href={buildWhatsAppUrl(orderFollowUp(o.customer.split(' ')[0], o.id))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 flex items-center justify-center transition-colors"

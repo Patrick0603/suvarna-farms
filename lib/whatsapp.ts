@@ -13,23 +13,58 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
 }
 
+/** Pre-filled message for product order CTAs */
 export function orderMessage(productName: string, weight: string, price: number) {
-  return `Namaste Suvarna Farms 🙏
+  return `Hello,
 
-I'd like to order:
-• Product: ${productName}
-• Pack size: ${weight}
-• Price: ₹${price}
+I would like to place an order with Suvarna Farms.
 
-Please share availability and delivery details.
+Product: ${productName}
+Pack size: ${weight}
+Unit price: Rs ${price}
 
+Please confirm availability, total amount (including delivery), and expected dispatch date.
+
+Delivery details:
 Name:
+Mobile:
 Address:
-Pin code:`;
+PIN code:
+
+Thank you.`;
 }
 
+/** Pre-filled message for general enquiries (navbar, hero, contact) */
 export function generalEnquiry() {
-  return `Namaste Suvarna Farms 🙏
+  return `Hello,
 
-I'd like to know more about your turmeric. Please share product details and pricing.`;
+I am interested in Suvarna Farms turmeric products. Could you please share:
+
+- Current product range and pack sizes
+- Pricing and availability
+- Delivery options and timelines
+
+Thank you.`;
+}
+
+/** Farmer follow-up for a specific order */
+export function orderFollowUp(customerFirstName: string, orderId: string) {
+  return `Hello ${customerFirstName},
+
+This is Murugan from Suvarna Farms, regarding your order ${orderId}.
+
+I wanted to confirm the details and share dispatch / delivery updates. Please let me know a convenient time to connect.
+
+Thank you.`;
+}
+
+/** Check-in message for existing customers */
+export function customerCheckIn(customerFirstName: string) {
+  return `Hello ${customerFirstName},
+
+This is Murugan from Suvarna Farms. I hope you are doing well.
+
+I wanted to check whether you received your last order in good condition and if we can assist with a reorder.
+
+Thank you.`;
 }
